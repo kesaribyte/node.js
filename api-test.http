@@ -1,0 +1,54 @@
+
+### POST - Create first note
+POST http://localhost:3000/notes
+Content-Type: application/json
+
+{
+    "title": "Node.js",
+    "desc": "Learning Express",
+    "om": "omraje"
+}
+
+
+### POST - Create second note
+POST http://localhost:3000/notes
+Content-Type: application/json
+
+{
+    "title": "React",
+    "desc": "Learning React",
+    "om": "omraje"
+}
+
+
+### POST - Create third note
+POST http://localhost:3000/notes
+Content-Type: application/json
+
+{
+    "title": "JavaScript",
+    "desc": "Learning JavaScript",
+    "om": "omraje"
+}
+
+
+### GET - Fetch all notes
+GET http://localhost:3000/notes
+
+
+### DELETE - Delete a note
+DELETE http://localhost:3000/notes/1
+
+
+
+### PATCH - Update note description
+PATCH http://localhost:3000/notes/0
+Content-Type: application/json
+
+{
+    "desc": "Learning Node.js and Express"
+}
+
+
+### GET - Check updated notes
+GET http://localhost:3000/notes
