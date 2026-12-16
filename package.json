@@ -1,0 +1,25 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kesaribyte/node.js.git"
+  },
+  "author": "omraje shitole",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kesaribyte/node.js/issues"
+  },
+  "homepage": "https://github.com/kesaribyte/node.js#readme",
+  "keywords": [],
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  }
+}
