@@ -1,62 +1,50 @@
 
 const express = require("express");
+const notemodel = require("./model/note.model");
 
 const app = express();
+
 app.use(express.json());
 
-const notes = [];
-
 // POST - Create a note
-app.post("/notes", (req, res) => {
-    notes.push(req.body);
+app.post("/notes", async (req, res) => {
+    try {
+        const data = req.body;
 
-    res.status(201).json({
-        message: "Note created successfully"
-    });
-});
+        const note = await notemodel.create({
+            title: data.title,
+            description: data.description,
+        });
 
-// GET - Fetch all notes
-app.get("/notes", (req, res) => {
-    res.status(200).json({
-        message: "Notes fetched successfully",
-        notes: notes
-    });
-});
+        res.status(201).json({
+            message: "note created successfully",
+            note: note,
+        });
 
-// DELETE - Delete a note
-app.delete("/notes/:index", (req, res) => {
-    const index = Number(req.params.index);
-
-    if (index < 0 || index >= notes.length) {
-        return res.status(404).json({
-            message: "Note not found"
+    } catch (error) {
+        res.status(500).json({
+            message: "something went wrong",
+            error: error.message,
         });
     }
-
-    notes.splice(index, 1);
-
-    res.status(200).json({
-        message: "Note deleted successfully"
-    });
 });
 
-// PATCH - Update note description
-app.patch("/notes/:index", (req, res) => {
-    const index = Number(req.params.index);
+// GET - Get all notes
+app.get("/notes", async (req, res) => {
+    try {
+        const notes = await notemodel.find();
 
-    if (index < 0 || index >= notes.length) {
-        return res.status(404).json({
-            message: "Note not found"
+        res.status(200).json({
+            message: "notes fetched successfully",
+            notes: notes,
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "something went wrong",
+            error: error.message,
         });
     }
-
-    const desc = req.body.desc;
-    notes[index].desc = desc;
-
-    res.status(200).json({
-        message: "Note updated successfully",
-        note: notes[index]
-    });
 });
 
 module.exports = app;
